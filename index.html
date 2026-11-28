@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>VDB MUSIC v012</title>
+<title>VDB MUSIC</title>
 <link rel="icon" href="favicon192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -40,7 +40,6 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .letreiro i{font-style:normal;color:rgba(255,255,255,.72);font-weight:600}
 .genero-tocando{width:100%;padding:4px 16px 2px;font-family:var(--font-display);font-size:.68rem;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;color:var(--cor-neon);display:flex;align-items:center;gap:8px;opacity:.95}
 .genero-tocando .dot{width:6px;height:6px;border-radius:50%;background:var(--cor-neon);box-shadow:0 0 8px var(--cor-neon);animation:blinkDot 1.4s ease-in-out infinite;flex-shrink:0}
-@keyframes blinkDot{0%,100%{opacity:.35}50%{opacity:1}}
 .timer-texto{font-family:var(--font-display);font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:1px;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:6px}
 .timer-texto i{font-size:.72rem;opacity:.85}
 .genre-card{position:relative;min-height:88px;border-radius:16px;cursor:pointer;padding:16px 16px 16px 18px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;width:100%;overflow:hidden;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
@@ -77,6 +76,7 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .media-fallback-visual{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:rgba(255,255,255,.1);letter-spacing:8px}
 .progress-ring{position:fixed;inset:0;width:100%;height:100%;z-index:37;pointer-events:none}
 #progressRingFill{transition:stroke-dasharray .25s linear;filter:drop-shadow(0 0 4px rgba(0,212,255,.7))}
+.mini-progresso,.mini-progresso-fill{display:none !important}
 .info-topo{position:fixed;top:0;left:0;right:0;z-index:35;padding-top:max(10px,var(--safe-top));padding-bottom:8px;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 60%,transparent 100%);display:flex;flex-direction:column;gap:4px}
 .topo-linha{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:34px;width:100%;gap:8px}
 .titulo-wrap{display:flex;align-items:center;gap:10px}
@@ -282,7 +282,7 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
   <img src="favicon192.png" class="loading-logo" onerror="this.style.display='none'">
   <span class="loading-text">VDB</span>
   <span class="loading-sub">🎵 CARREGANDO 🎵</span>
-  <span class="loading-version" id="loadingVersion">v012</span>
+  <span class="loading-version" id="loadingVersion">v011</span>
 </div>
 
 <div id="playerContainer">
@@ -405,7 +405,7 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
     <button class="fab-sub-btn" id="fabQrCode"><i class="fas fa-qrcode" style="color:#22d3ee"></i>QR Code</button>
     <button class="fab-sub-btn" id="fabShare"><i class="fas fa-share-alt" style="color:#a855f7"></i>Compartilhar</button>
     <button class="fab-sub-btn" id="fabFeedback"><i class="fas fa-star" style="color:#fbbf24"></i>Feedback</button>
-    <div class="fab-versao" id="fabVersao">v012</div>
+    <div class="fab-versao" id="fabVersao">v011</div>
   </div>
 </div>
 
@@ -564,7 +564,7 @@ const MIDIA_CONFIG = {
   FUNDO_VIDEOS: ['https://raw.githubusercontent.com/vaideboaroger-dotcom/radiovdb/main/fita.mp4'],
   LINK_SITE: 'https://sites.google.com/view/rogersjc/in%C3%ADcio'
 };
-const VERSAO = 'v012';
+const VERSAO = 'v011';
 
 const LARA_MP4_URL = 'https://raw.githubusercontent.com/radiolojasjc-hub/play12/refs/heads/main/lara.mp4';
 const LARA_MP3_URL = 'https://raw.githubusercontent.com/radiolojasjc-hub/play12/refs/heads/main/lara.mp3';
@@ -583,7 +583,7 @@ const CONFIG = {
   DOWNLOAD_TIMEOUT_MS:30000,
   DOWNLOAD_RETRY:3,
   DOWNLOAD_PARALELO:4,
-  TEMPO_BOTAO_INSTALAR:30000,   // ← 30 SEGUNDOS (era 300000)
+  TEMPO_BOTAO_INSTALAR:300000,
   MAX_FALHAS_CONSECUTIVAS:8,
   MIX_GENEROS:['SERTANEJO','FORRÓ','PAGODE','ROMÂNTICA','MPB','POP/MIX'],
   INTERVALO_MIDIA_MS:300,
@@ -599,17 +599,16 @@ const vibrar = p => { try{ navigator.vibrate && navigator.vibrate(p||15); }catch
 const sanitize = t => { if(t==null||t==='') return ''; const d=document.createElement('div'); d.textContent=String(t); return d.textContent; };
 const shuffle = a => { if(!a||!a.length) return []; const x=[...a]; for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]];} return x; };
 const normalizar = s => (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-
 function fmtTempo(s){ if(s<0)s=0; s=Math.floor(s); const d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),g=Math.floor(s%60); if(d>0) return d+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(g).padStart(2,'0'); if(h>0) return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(g).padStart(2,'0'); return String(m).padStart(2,'0')+':'+String(g).padStart(2,'0'); }
-
 function copiarTexto(t,msg){ if(!t) return notif('⚠️ Nada pra copiar!'); navigator.clipboard.writeText(t).then(()=>notif(msg||'📋 Copiado!')).catch(()=>{ const i=document.createElement('input'); i.value=t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); notif(msg||'📋 Copiado!'); }); }
 
-/* ---------- NOTIFICAÇÕES (fila) ---------- */
 const notifQ=[]; let notifBusy=false;
 function notif(msg,dur,prio){ dur=dur||2000; if(notifQ.length>=5){ const i=notifQ.findIndex(n=>!n.prio); if(i>=0) notifQ.splice(i,1); else notifQ.shift(); } notifQ.push({msg,dur,prio:!!prio}); processarNotif(); }
 async function processarNotif(){ if(notifBusy||!notifQ.length) return; notifBusy=true; const it=notifQ.shift(); const el=$('notification'); el.textContent=it.msg; el.classList.toggle('prio',it.prio); el.classList.add('show'); await sleep(it.dur); el.classList.remove('show'); notifBusy=false; setTimeout(processarNotif,200); }
 
-/* ---------- SENHAS / SEGURANÇA ---------- */
+/* ============================================================
+   SENHAS
+   ============================================================ */
 const HASH_ADMIN='ae6eaa9dbe0baf078f6a56d50641fb6bcf135ee43deca13a6e10910aa7f704b5';
 const HASH_MASTER='7eca27de328d65b0f04c3ca43eb023961c19db9ce2b3fc4e94f25e87e65c5c04';
 const _KEY_OBF='bGxtdWJcZW1gY19ifHB2Y3tgLXMubGx8IGJ8endwYit0XXdrfnB8aistfWQ=';
@@ -620,11 +619,8 @@ async function verificarSenhaPadrao(s){ if(!s) return false; const h=await hashS
 const _K='VDB_2024_SECRET_XOR_KEY_VERY_LONG_KEY_ABCDEFG';
 function _enc(s){ if(!s) return s; try{ let r=''; for(let i=0;i<s.length;i++) r+=String.fromCharCode(s.charCodeAt(i)^_K.charCodeAt(i%_K.length)); return btoa(unescape(encodeURIComponent(r))); }catch(e){ return s; } }
 function _dec(s){ if(!s) return s; try{ const b=decodeURIComponent(escape(atob(s))); let r=''; for(let i=0;i<b.length;i++) r+=String.fromCharCode(b.charCodeAt(i)^_K.charCodeAt(i%_K.length)); return r; }catch(e){ return null; } }
-
 async function gerarFingerprintReal(){ const p=[]; try{ p.push(navigator.userAgent||''); p.push(navigator.language||''); p.push((screen.width||0)+'x'+(screen.height||0)); p.push(new Date().getTimezoneOffset()); p.push(navigator.hardwareConcurrency||0); p.push(navigator.platform||''); }catch(e){} try{ const c=document.createElement('canvas'); c.width=200; c.height=50; const x=c.getContext('2d'); x.textBaseline='top'; x.font='14px Arial'; x.fillStyle='#f60'; x.fillRect(125,1,62,20); x.fillStyle='#069'; x.fillText('VDB',2,15); p.push(c.toDataURL().slice(-64)); }catch(e){} const s=p.join('|||'); try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32); }catch(e){ return btoa(s).slice(0,32); } }
-
 async function assinarHMAC(msg){ try{ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(CHAVE_SECRETA),{name:'HMAC',hash:'SHA-256'},false,['sign']); const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg)); return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/[+/=]/g,'').slice(0,24); }catch(e){ let h=0; const x=CHAVE_SECRETA+msg; for(let i=0;i<x.length;i++){ h=((h<<5)-h)+x.charCodeAt(i); h|=0; } return Math.abs(h).toString(16).padStart(16,'0').slice(0,24); } }
-
 const SecureTimer = {
   CHAVE_DESBLOQ:'vdb_desbloq_v2', CHAVE_BLOQ_PERM:'vdb_bloq_perm_v2',
   async verificar(){ const bp=_dec(localStorage.getItem(this.CHAVE_BLOQ_PERM)); if(bp==='true') return {liberado:false,motivo:'bloqueado'}; const d=_dec(localStorage.getItem(this.CHAVE_DESBLOQ)); if(d==='true') return {liberado:true,motivo:'senha',expiracao:Infinity}; const e=parseInt(_dec(localStorage.getItem('vdb_teste_expiracao_v2'))||'0'); if(!e){ const ne=Date.now()+CONFIG.TEMPO_TESTE_SEGUNDOS*1000; localStorage.setItem('vdb_teste_expiracao_v2',_enc(String(ne))); return {liberado:true,motivo:'novo',expiracao:ne}; } if(Date.now()>e) return {liberado:false,motivo:'expirado',expiracao:e}; return {liberado:true,motivo:'teste',expiracao:e}; },
@@ -632,12 +628,13 @@ const SecureTimer = {
   async desbloquearPermanente(){ localStorage.setItem(this.CHAVE_DESBLOQ,_enc('true')); localStorage.removeItem(this.CHAVE_BLOQ_PERM); },
   async bloquearPermanente(){ localStorage.setItem(this.CHAVE_BLOQ_PERM,_enc('true')); }
 };
-
 async function gerarSenhaDispositivo(fp,dias){ const ts=Date.now().toString(36); const exp=dias===0?'ZZZZZZZZ':(Date.now()+dias*86400000).toString(36); const sig=await assinarHMAC('DEV|'+fp+'|'+ts+'|'+exp); return 'DEV:'+ts+':'+exp+':'+sig; }
 async function gerarSenhaUniversal(dias){ const ts=Date.now().toString(36); const exp=dias===0?'ZZZZZZZZ':(Date.now()+dias*86400000).toString(36); const sig=await assinarHMAC('UNIV|'+ts+'|'+exp); return 'UNIV:'+ts+':'+exp+':'+sig; }
 async function validarSenha(senha,fp){ if(!senha) return {valida:false,motivo:'vazia'}; const h=await hashSenha(senha); if(h===HASH_ADMIN) return {valida:true,msg:'✅ Admin!'}; if(h===HASH_MASTER) return {valida:true,msg:'👑 Master!'}; const p=senha.split(':'); if(p[0]==='DEV'&&p.length===4){ const [,ts,exp,sig]=p; const expMs=(exp==='ZZZZZZZZ')?Infinity:parseInt(exp,36); if(Date.now()>expMs) return {valida:false,motivo:'expirada'}; const esp=await assinarHMAC('DEV|'+fp+'|'+ts+'|'+exp); if(sig===esp) return {valida:true,msg:'✅ Liberado!'}; return {valida:false,motivo:'assinatura_invalida'}; } if(p[0]==='UNIV'&&p.length===4){ const [,ts,exp,sig]=p; const expMs=(exp==='ZZZZZZZZ')?Infinity:parseInt(exp,36); if(Date.now()>expMs) return {valida:false,motivo:'expirada'}; const esp=await assinarHMAC('UNIV|'+ts+'|'+exp); if(sig===esp) return {valida:true,msg:'✅ Universal!'}; return {valida:false,motivo:'assinatura_invalida'}; } return {valida:false,motivo:'formato_invalido'}; }
 
-/* ---------- ESTADO ---------- */
+/* ============================================================
+   ESTADO
+   ============================================================ */
 const appState = { favorites:[], musicas:[], musicaAtual:null, isPlaying:false, modoAtual:'BÔNUS', carregando:false, playerAtivado:false, isBackgroundActive:false, isRadio:false, telaAtual:'principal', musicasComProblema:new Set(), sleepTimerId:null, fingerprint:'', _lastBlobUrl:null, _forcarMusica:null, introAtiva:true, falhasConsecutivas:0, volume:1.0, laraAtiva:false };
 try{ const fav=JSON.parse(localStorage.getItem('vdb_fav')||'[]'); appState.favorites=Array.isArray(fav)?fav:[]; }catch(e){ appState.favorites=[]; }
 try{ const v=parseFloat(localStorage.getItem('vdb_vol')); if(!isNaN(v)&&v>=0&&v<=1) appState.volume=v; }catch(e){}
@@ -648,7 +645,6 @@ const WakeLockManager = { lock:null, async ativar(){ if(!('wakeLock' in navigato
 window.addEventListener('online',()=>{ notif('🟢 Voltou online',1800); });
 window.addEventListener('offline',()=>{ notif('🔴 Ficou offline',2500,true); });
 
-/* ---------- FILA INTELIGENTE ---------- */
 const FilaInteligente = {
   poolOriginal:[], fila:[], historico:[], indiceHistorico:-1, generoAtual:'',
   resetar(pool,genero){ this.poolOriginal=pool.filter(m=>!appState.musicasComProblema.has(m.id)); this.generoAtual=genero||''; this.fila=shuffle(this.poolOriginal); this.historico=[]; this.indiceHistorico=-1; },
@@ -657,7 +653,6 @@ const FilaInteligente = {
   peek(){ const backupFila=[...this.fila]; const backupHist=this.indiceHistorico; const m=this.proxima(); this.fila=backupFila; this.indiceHistorico=backupHist; return m; }
 };
 
-/* ---------- GÊNEROS ---------- */
 const GENRES = {
   'BÔNUS':{repo:'radiolojasjc-hub/play12',file:'play.json',c1:'#22d3ee'},
   'FLASHBACK':{repo:'radiolojasjc-hub/flashbacktop',file:'flashback.json',c1:'#a855f7'},
@@ -701,12 +696,7 @@ function _mapMusicas(j,genero){
   const repoOrigem=GENRE_REPOS[genero]||'radiolojasjc-hub/play12';
   return (j||[]).filter(m=>m&&m.src&&m.title).map(m=>{
     const artist = m.artist || 'Artista';
-    return {
-      ...m,
-      id:'fav_'+(m.title+'_'+artist).toLowerCase().replace(/[^a-z0-9]+/g,'_'),
-      genero, repo:repoOrigem, artist,
-      _t:normalizar(m.title), _a:normalizar(artist), _g:normalizar(genero)
-    };
+    return { ...m, id:'fav_'+(m.title+'_'+artist).toLowerCase().replace(/[^a-z0-9]+/g,'_'), genero, repo:repoOrigem, artist, _t:normalizar(m.title), _a:normalizar(artist), _g:normalizar(genero) };
   });
 }
 const cacheGenero=new Map();
@@ -714,7 +704,9 @@ async function buscarGenero(g,tentativa){ tentativa=tentativa||0; if(cacheGenero
 const _revalEmAndamento=new Set();
 async function _revalidarGenero(g){ if(_revalEmAndamento.has(g)) return; const url=GENRE_URLS[g]; if(!url) return; _revalEmAndamento.add(g); try{ const r=await fetch(url,{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); const ms=_mapMusicas(j,g); if(ms.length){ cacheGenero.set(g,ms); const pp=_lerCacheGenero(); pp[g]={musicas:ms,data:Date.now()}; _salvarCacheGenero(pp); } }catch(e){} finally{ _revalEmAndamento.delete(g); } }
 function getUrlCanonica(m){ if(!m||!m.src) return null; const s=String(m.src).trim(); if(!s) return null; if(/^https?:\/\//i.test(s)) return s; const nome=s.replace(/^\.\//,'').replace(/^\//,''); if(!nome) return null; const repo=m.repo||GENRE_REPOS[m.genero]||'radiolojasjc-hub/play12'; return `https://raw.githubusercontent.com/${repo}/refs/heads/main/${encodeURIComponent(nome).replace(/%2F/g,'/')}`; }
-function urlCacheKey(url){ if(!url) return null; try{ const u=new URL(url); return u.origin+u.pathname; }catch(e){ return String(url).split('?')[0].split('#')[0]; } }/* ============================================================
+function urlCacheKey(url){ if(!url) return null; try{ const u=new URL(url); return u.origin+u.pathname; }catch(e){ return String(url).split('?')[0].split('#')[0]; } }
+
+/* ============================================================
    DOWNLOAD OFFLINE
    ============================================================ */
 let downloadEmAndamento=false, downloadGeneroAtual='', downloadCancelado=false;
@@ -744,8 +736,7 @@ async function _baixarUma(cache, url, key){
       if(blob.size>=1000 && !tipo.includes('text/html') && !tipo.includes('application/json')){
         const tipoFinal = tipo.startsWith('audio/') || tipo.startsWith('video/') ? tipo : 'audio/mpeg';
         const novoBlob = new Blob([blob], {type:tipoFinal});
-        const respCache = new Response(novoBlob, {status:200, headers:{'Content-Type':tipoFinal,'Content-Length':String(novoBlob.size)}});
-        await cache.put(key, respCache);
+        await cache.put(key, new Response(novoBlob, {status:200, headers:{'Content-Type':tipoFinal,'Content-Length':String(novoBlob.size)}}));
         return true;
       }
     }catch(err){ await sleep(300*t); }
@@ -756,9 +747,7 @@ async function _baixarUma(cache, url, key){
 let _prefetchTimer=null, _prefetchEmAndamento=false;
 function agendarPrefetch(){ clearTimeout(_prefetchTimer); _prefetchTimer = setTimeout(prefetchProximas, CONFIG.PREFETCH_DELAY_MS); }
 async function prefetchProximas(){
-  if(_prefetchEmAndamento) return;
-  if(!navigator.onLine) return;
-  if(!appState.musicas.length) return;
+  if(_prefetchEmAndamento||!navigator.onLine||!appState.musicas.length) return;
   _prefetchEmAndamento=true;
   try{
     const cache=await abrirCache(); if(!cache) return;
@@ -772,15 +761,12 @@ async function prefetchProximas(){
         const ctrl=new AbortController();
         const tid=setTimeout(()=>{ try{ctrl.abort();}catch(_){} }, 20000);
         const r=await fetch(url,{signal:ctrl.signal,mode:'cors'});
-        clearTimeout(tid);
-        if(!r.ok) continue;
-        const blob=await r.blob();
-        if(blob.size<500) continue;
+        clearTimeout(tid); if(!r.ok) continue;
+        const blob=await r.blob(); if(blob.size<500) continue;
         const tipo=(blob.type||'');
         if(tipo.includes('text/html')||tipo.includes('application/json')) continue;
         const tipoFinal = tipo.startsWith('audio/') || tipo.startsWith('video/') ? tipo : 'audio/mpeg';
-        const novoBlob = new Blob([blob], {type:tipoFinal});
-        await cache.put(key, new Response(novoBlob, {status:200, headers:{'Content-Type':tipoFinal,'Content-Length':String(novoBlob.size)}}));
+        await cache.put(key, new Response(new Blob([blob],{type:tipoFinal}), {status:200, headers:{'Content-Type':tipoFinal,'Content-Length':String(blob.size)}}));
       }catch(_){}
     }
   }finally{ _prefetchEmAndamento=false; }
@@ -859,17 +845,15 @@ async function iniciarDownloadGenero(genero){
 }
 async function limparGeneroOffline(genero){
   const c=await abrirCache(); if(!c) return;
-  const repo=GENRE_REPOS[genero]||'';
-  if(!repo) return;
-  const ks=await c.keys();
-  const alvo=`/${repo}/`;
+  const repo=GENRE_REPOS[genero]||''; if(!repo) return;
+  const ks=await c.keys(); const alvo=`/${repo}/`;
   for(const k of ks){ if(k.url.includes(alvo)) await c.delete(k); }
   const meta=getOfflineMeta(); delete meta[genero]; setOfflineMeta(meta);
 }
 async function abrirGerenciadorOffline(){ const meta=getOfflineMeta(); const gs=Object.keys(meta); if(!gs.length){ notif('📥 Nada baixado'); return; } let txt='📥 OFFLINE\n\n'; gs.forEach(g=>{ const i=meta[g]; txt+='• '+g+': '+i.baixadas+'/'+i.total+(i.completo?' ✅':' ⏳')+'\n'; }); const ok=await vdbDialog({title:'🗑️ LIMPAR OFFLINE',msg:txt+'\n\nApagar tudo?',okText:'Apagar'}); if(ok){ const c=await abrirCache(); if(c){ const ks=await c.keys(); for(const k of ks) await c.delete(k); } setOfflineMeta({}); notif('🗑️ Limpo!'); renderizarGeneros(true); } }
 
 /* ============================================================
-   PLAYER — LARA SINCRONIZADO + MÚSICA NORMAL
+   PLAYER + LARA SINCRONIZADO
    ============================================================ */
 const audio=$('musicPlayer');
 let mediaSessionRegistrado=false, _tocarToken=0;
@@ -877,27 +861,24 @@ function revogarBlobUrlAnterior(){ if(appState._lastBlobUrl){ try{ URL.revokeObj
 
 function ehLara(m){
   if(!m) return false;
-  const t = (m.title||'').toLowerCase().trim();
-  const a = (m.artist||'').toLowerCase().trim();
-  const s = (m.src||'').toLowerCase().trim();
-  return t === LARA_TITLE || a === 'lara.mp3' || a === 'lara.mp4' || s === 'lara.mp3' || s === 'lara.mp4';
+  const t=(m.title||'').toLowerCase().trim();
+  const a=(m.artist||'').toLowerCase().trim();
+  const s=(m.src||'').toLowerCase().trim();
+  return t===LARA_TITLE || a==='lara.mp3' || a==='lara.mp4' || s==='lara.mp3' || s==='lara.mp4';
 }
 
 let laraVideoEl = null;
 let laraAudioEl = null;
-let laraSincronizando = false;
+let laraSincronizado = false;
 
 function obterLaraVideo(){
   if(laraVideoEl) return laraVideoEl;
   laraVideoEl = document.createElement('video');
   laraVideoEl.src = LARA_MP4_URL;
   laraVideoEl.muted = true;
-  laraVideoEl.defaultMuted = true;
-  laraVideoEl.volume = 0;
   laraVideoEl.playsInline = true;
   laraVideoEl.setAttribute('playsinline','');
   laraVideoEl.setAttribute('muted','');
-  laraVideoEl.setAttribute('webkit-playsinline','');
   laraVideoEl.preload = 'auto';
   laraVideoEl.loop = false;
   laraVideoEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;z-index:4;pointer-events:none';
@@ -911,48 +892,17 @@ function obterLaraAudio(){
   laraAudioEl.crossOrigin = 'anonymous';
   return laraAudioEl;
 }
-
 function sincronizarLara(){
-  if(laraSincronizando) return;
-  laraSincronizando = true;
+  if(laraSincronizado) return;
+  laraSincronizado = true;
   const v = obterLaraVideo();
   const a = obterLaraAudio();
-  const sync = () => { if(Math.abs(v.currentTime - a.currentTime) > 0.3){ try{ a.currentTime = v.currentTime; }catch(_){} } };
   v.addEventListener('play',  () => { a.play().catch(()=>{}); });
   v.addEventListener('pause', () => { a.pause(); });
   v.addEventListener('seeked',() => { try{ a.currentTime = v.currentTime; }catch(_){} });
-  v.addEventListener('timeupdate', sync);
+  v.addEventListener('timeupdate', () => { if(Math.abs(v.currentTime - a.currentTime) > 0.3){ try{ a.currentTime = v.currentTime; }catch(_){} } });
   v.addEventListener('ended', () => { a.pause(); });
-  laraSincronizando = false;
 }
-
-/* 🔧 NOVO: esconde o fita.mp4 (vídeo de fundo) quando o LARA toca */
-function esconderFitaFundo(){
-  const container = $('mediaContainer');
-  if(!container) return;
-  container.querySelectorAll('video:not(:last-child)').forEach(el=>{
-    el.style.opacity = '0';
-    el.classList.remove('active');
-    try{ el.pause(); }catch(_){}
-  });
-}
-/* 🔧 NOVO: restaura o fita.mp4 (vídeo de fundo) quando o LARA termina */
-function restaurarFitaFundo(){
-  const container = $('mediaContainer');
-  if(!container) return;
-  if(laraVideoEl){ laraVideoEl.style.opacity='0'; laraVideoEl.classList.remove('active'); }
-  const fita = container.querySelector('video:not(:last-child)');
-  if(fita){
-    fita.style.opacity='1';
-    fita.classList.add('active');
-    fita.muted = true;
-    fita.volume = 0;
-    fita.play().catch(()=>{});
-  } else {
-    carregarMidiasPadrao();
-  }
-}
-
 async function tocarLara(){
   const v = obterLaraVideo();
   const a = obterLaraAudio();
@@ -960,10 +910,11 @@ async function tocarLara(){
   try{ v.currentTime = 0; a.currentTime = 0; }catch(_){}
   v.style.opacity = '1';
   v.classList.add('active');
-  esconderFitaFundo();  // ← esconde o fita.mp4
+  document.querySelectorAll('#mediaContainer > video:not(:last-child)').forEach(el=>{ el.style.opacity='0'; el.classList.remove('active'); try{ el.pause(); }catch(_){} });
   try{
     await v.play();
     await a.play();
+    a.volume = appState.volume;
     appState.laraAtiva = true;
     appState.isPlaying = true;
     $('playBtn').innerHTML='<i class="fas fa-pause"></i>';
@@ -977,12 +928,10 @@ async function tocarLara(){
   });
 }
 function pararLara(){
-  const v = obterLaraVideo();
-  const a = obterLaraAudio();
+  const v = obterLaraVideo(); const a = obterLaraAudio();
   try{ v.pause(); }catch(_){}
   try{ a.pause(); }catch(_){}
-  v.style.opacity = '0';
-  v.classList.remove('active');
+  v.style.opacity = '0'; v.classList.remove('active');
   appState.laraAtiva = false;
 }
 
@@ -998,6 +947,7 @@ async function tocar(){
     appState.musicaAtual=m;
     atualizarLetreiro(m); atualizarInfoMusica(m); atualizarCoracao();
     if(typeof filaAberta!=='undefined'&&filaAberta) renderizarFila();
+
     if(ehLara(m)){
       appState.carregando=false;
       await tocarLara();
@@ -1005,13 +955,14 @@ async function tocar(){
       setTimeout(async () => {
         await trocarTela('principal');
         pararLara();
-        restaurarFitaFundo();  // ← restaura o fita.mp4
+        await carregarMidiasPadrao();
         tocar();
       }, CONFIG.BANNER_DURACAO_MS);
       return;
     }
+
     if(appState.laraAtiva) pararLara();
-    restaurarFitaFundo();  // ← garante o fita.mp4 de volta
+
     if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:m.title||'VDB',artist:m.artist||'Artista',album:m.genero||'Música',artwork:[{src:'favicon512.png',sizes:'512x512',type:'image/png'}]}); }catch(e){} }
     try{ audio.pause(); }catch(e){}
     audio.removeAttribute('src'); audio.load(); revogarBlobUrlAnterior();
@@ -1059,10 +1010,7 @@ async function tocar(){
         appState.isPlaying=true; appState.falhasConsecutivas=0;
         $('playBtn').innerHTML='<i class="fas fa-pause"></i>';
         agendarPrefetch();
-      }catch(e){
-        $('playBtn').innerHTML='<i class="fas fa-play"></i>';
-        setTimeout(next,200);
-      }
+      }catch(e){ $('playBtn').innerHTML='<i class="fas fa-play"></i>'; setTimeout(next,200); }
     }else{
       if(navigator.onLine){ appState.musicasComProblema.add(m.id); notif('⚠️ '+(m.title||'').slice(0,25), 1200); }
       $('playBtn').innerHTML='<i class="fas fa-play"></i>';
@@ -1087,7 +1035,7 @@ function registrarMediaSessionHandlers(){
 }
 
 /* ============================================================
-   INTRO 5s → LARA (toda vez que a intro rodar) → CICLO
+   INTRO + CICLO
    ============================================================ */
 async function rodarIntro(){
   const intro=$('introScreen'), video=$('introVideo');
@@ -1119,18 +1067,8 @@ async function carregarListaMidias(container,urls){
   if(!urls||!urls.length) return;
   const els=[];
   urls.forEach((src,i)=>{
-    const el=document.createElement('video');
-    // 🔧 CORREÇÃO: vídeo mudo ANTES de definir o src
-    el.muted = true;
-    el.defaultMuted = true;
-    el.volume = 0;
-    el.playsInline = true;
-    el.loop = false;
-    el.preload = 'auto';
-    el.setAttribute('muted','');
-    el.setAttribute('playsinline','');
-    el.setAttribute('webkit-playsinline','');
-    el.src = src;
+    const el=document.createElement('video'); el.src=src; el.muted=true; el.loop=false; el.playsInline=true;
+    el.setAttribute('playsinline',''); el.setAttribute('muted',''); el.preload='auto';
     el.addEventListener('error',()=>{ el.dataset.erro='1'; });
     el.addEventListener('emptied',()=>{ videosAtivos.delete(el); });
     videosAtivos.add(el); el.className=i===0?'active':'inactive';
@@ -1156,20 +1094,19 @@ async function carregarListaMidias(container,urls){
 async function carregarMidiasPadrao(){ await carregarListaMidias($('mediaContainer'),MIDIA_CONFIG.FUNDO_VIDEOS); }
 
 let cicloTimer=null, bannerTimerFill=null;
-
 function agendarCiclo(){
   clearTimeout(cicloTimer);
   const t = appState.telaAtual==='principal' ? CONFIG.CICLO_PLAYER_MS : CONFIG.BANNER_DURACAO_MS;
   cicloTimer=setTimeout(async()=>{
     if(!appState.playerAtivado){ agendarCiclo(); return; }
     if(document.querySelector('.modal.open, #adminPanel.open, #qrCodeModal.active, #downloadModal.active, #vdbDialogOverlay.active')){ agendarCiclo(); return; }
+    if(appState.laraAtiva){ agendarCiclo(); return; }
     if(appState.telaAtual==='principal'){ await trocarTela('banner'); }
     else { await trocarTela('principal'); }
     if(!jaFullscreen()) forcarFullscreen();
     agendarCiclo();
   }, t);
 }
-
 async function trocarTela(destino){
   const bf=$('bannerFullscreen'), tp=$('telaPrincipal'), bi=$('barraInferior');
   clearInterval(bannerTimerFill); bannerTimerFill=null;
@@ -1179,28 +1116,21 @@ async function trocarTela(destino){
     appState.telaAtual='banner'; bi.classList.add('escondida');
     if(bf) bf.classList.add('show');
     iniciarTimerBanner();
-    // 🔧 NOVO: esconde o fita.mp4 quando o banner aparece
-    esconderFitaFundo();
   } else {
     appState.telaAtual='principal'; clearInterval(bannerTimerFill); bannerTimerFill=null;
     tp.classList.remove('oculta'); bi.classList.remove('escondida');
     if(!$('mediaContainer').querySelector('video.active') && !appState.laraAtiva){ await carregarMidiasPadrao(); }
-    // 🔧 NOVO: restaura o fita.mp4 quando volta pra música
-    restaurarFitaFundo();
   }
 }
-
 function iniciarTimerBanner(){
   const fill=$('bfTimerFill'); if(!fill) return;
   fill.style.width='0%';
   const inicio=Date.now();
-  bannerTimerFill=setInterval(()=>{
-    const pct=Math.min(100,((Date.now()-inicio)/CONFIG.BANNER_DURACAO_MS)*100);
-    fill.style.width=pct+'%';
-    if(pct>=100) clearInterval(bannerTimerFill);
-  },100);
-}/* ============================================================
-   CONTROLES (play/pause/next/prev com suporte a LARA)
+  bannerTimerFill=setInterval(()=>{ const pct=Math.min(100,((Date.now()-inicio)/CONFIG.BANNER_DURACAO_MS)*100); fill.style.width=pct+'%'; if(pct>=100) clearInterval(bannerTimerFill); },100);
+}
+
+/* ============================================================
+   CONTROLES
    ============================================================ */
 async function togglePlay(){
   vibrar();
@@ -1217,12 +1147,11 @@ async function togglePlay(){
   if(audio.paused){ await tocar(); WakeLockManager.ativar(); }
   else { audio.pause(); appState.isPlaying=false; $('playBtn').innerHTML='<i class="fas fa-play"></i>'; WakeLockManager.desativar(); }
 }
-
 function next(){
   vibrar();
   if(typeof fecharFila==='function') fecharFila();
   if(!appState.musicas.length) return;
-  if(appState.carregando){ return; }
+  if(appState.carregando) return;
   if(appState.laraAtiva){ pararLara(); }
   if(appState.isBackgroundActive) tocar();
 }
@@ -1230,7 +1159,7 @@ function prev(){
   vibrar();
   if(typeof fecharFila==='function') fecharFila();
   if(appState.carregando||!appState.musicas.length) return;
-  if(appState.laraAtiva){ pararLara(); restaurarFitaFundo(); tocar(); return; }
+  if(appState.laraAtiva){ pararLara(); tocar(); return; }
   if(audio.currentTime>3){ audio.currentTime=0; return; }
   if(!appState.isBackgroundActive) return;
   const anterior=FilaInteligente.voltar();
@@ -1238,12 +1167,11 @@ function prev(){
 }
 
 /* ============================================================
-   LETREIRO ANIMADO
+   LETREIRO
    ============================================================ */
 let _letreiroCache={texto:'',dur:0};
 let letreiroRAF=null, letreiroX=0, letreiroVel=0, letreiroLargura=0, letreiroContainerLargura=0;
 const REDUCE_MOTION = (()=>{ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
-
 function iniciarLetreiroAnimacao(el, container){
   cancelAnimationFrame(letreiroRAF);
   if(REDUCE_MOTION){ el.style.transform='translateX(0)'; return; }
@@ -1262,7 +1190,6 @@ function iniciarLetreiroAnimacao(el, container){
   }
   letreiroRAF = requestAnimationFrame(passo);
 }
-
 function atualizarLetreiro(m){
   const el=$('scrollText'); if(!el) return;
   const container = el.parentElement;
@@ -1275,15 +1202,11 @@ function atualizarLetreiro(m){
     const b = document.createElement('b'); b.textContent = 'TOCANDO:'; el.append(b, ' ');
     el.append(sanitize(m.title)); el.append(' — ');
     const i = document.createElement('i'); i.textContent = m.artist || 'Artista'; el.append(i);
-  } else {
-    el.append('VDB MUSIC ' + VERSAO + ' 🎵');
-  }
+  } else { el.append('VDB MUSIC ' + VERSAO + ' 🎵'); }
   requestAnimationFrame(() => { if(container) iniciarLetreiroAnimacao(el, container); });
 }
-
 function atualizarGenero(g){ const el=$('generoTocandoNome'); if(el) el.textContent=(g||'VDB').toUpperCase(); }
 function atualizarInfoMusica(m){ if(m) atualizarGenero(m.genero||appState.modoAtual||''); }
-
 function atualizarCoracao(){
   const atual=appState.musicaAtual;
   const b=$('btnCoracaoInfo'); const bFav=$('barraFavoritos'); const bVDB=$('btnFavVDB');
@@ -1312,26 +1235,15 @@ function initVolume(){
     audio.volume=appState.volume;
     if(laraAudioEl) laraAudioEl.volume=appState.volume;
   }
-  slider.addEventListener('input',()=>{
-    appState.volume=parseInt(slider.value)/100;
-    try{ localStorage.setItem('vdb_vol',String(appState.volume)); }catch(e){}
-    atualizarUI();
-  });
+  slider.addEventListener('input',()=>{ appState.volume=parseInt(slider.value)/100; try{ localStorage.setItem('vdb_vol',String(appState.volume)); }catch(e){} atualizarUI(); });
   if(btn){ btn.onclick=()=>{ vibrar(); ctrl.classList.toggle('show'); if(btn) btn.classList.toggle('ativo', ctrl.classList.contains('show')); }; }
-  document.addEventListener('click',e=>{
-    if(!ctrl) return;
-    if(!ctrl.classList.contains('show')) return;
-    if(ctrl.contains(e.target)) return;
-    if(btn && (btn===e.target||btn.contains(e.target))) return;
-    ctrl.classList.remove('show');
-    if(btn) btn.classList.remove('ativo');
-  });
+  document.addEventListener('click',e=>{ if(!ctrl) return; if(!ctrl.classList.contains('show')) return; if(ctrl.contains(e.target)) return; if(btn && (btn===e.target||btn.contains(e.target))) return; ctrl.classList.remove('show'); if(btn) btn.classList.remove('ativo'); });
   setTimeout(()=>{ if(ctrl) ctrl.classList.remove('show'); if(btn) btn.classList.remove('ativo'); },4000);
   atualizarUI();
 }
 
 /* ============================================================
-   GÊNEROS (render)
+   GÊNEROS
    ============================================================ */
 let _generosRenderizados=false;
 function atualizarCardGenero(g){
@@ -1369,7 +1281,6 @@ async function selecionarGenero(g){
   if(!m||!m.length){ notif('❌ Erro ao carregar "'+g+'"',3000,true); return; }
   audio.pause(); audio.loop=false; appState.isPlaying=false; $('playBtn').innerHTML='<i class="fas fa-play"></i>';
   if(appState.laraAtiva) pararLara();
-  restaurarFitaFundo();  // 🔧 garante o fita.mp4 de volta
   appState.musicas=m; appState.modoAtual=g; appState.isRadio=false; appState.musicasComProblema.clear(); appState.falhasConsecutivas=0;
   FilaInteligente.resetar(m,g); appState.musicaAtual=null;
   const mm=FilaInteligente.proxima(); if(mm){ appState.musicaAtual=mm; atualizarLetreiro(mm); atualizarInfoMusica(mm); atualizarCoracao(); }
@@ -1378,7 +1289,6 @@ async function selecionarGenero(g){
   if(appState.isBackgroundActive) tocar();
   fecharModal('modalGeneros');
 }
-
 const UniversalPool={ musicas:[], carregando:false, carregado:false, async carregar(onProgress){ if(this.carregado) return this.musicas; if(this.carregando){ while(this.carregando) await sleep(200); return this.musicas; } this.carregando=true; const todas=[]; const LOTE=4; let feitos=0; for(let i=0;i<GENRE_ORDEM.length;i+=LOTE){ const lote=GENRE_ORDEM.slice(i,i+LOTE); const res=await Promise.allSettled(lote.map(g=>buscarGenero(g))); res.forEach(r=>{ if(r.status==='fulfilled'&&r.value&&r.value.length) todas.push(...r.value); }); feitos+=lote.length; if(onProgress) onProgress(feitos,GENRE_ORDEM.length); } const vistos=new Set(); this.musicas=todas.filter(m=>{ if(vistos.has(m.id)) return false; vistos.add(m.id); return true; }); this.carregado=true; this.carregando=false; return this.musicas; } };
 
 /* ============================================================
@@ -1497,7 +1407,7 @@ function vdbDialog({title,msg,input,placeholder,okText,cancelText}){
 }
 
 /* ============================================================
-   TIMER / BLOQUEIO / LIBERAÇÃO
+   TIMER / BLOQUEIO
    ============================================================ */
 let timerInterval=null;
 async function atualizarTimer(){
@@ -1578,7 +1488,7 @@ function enviarMeuIdWhats(){ const msg='🔑 *VDB MUSIC '+VERSAO+'*\n\nOlá! Que
 function gerarQrCode(){ const url=encodeURIComponent(window.location.href); $('qrCodeImage').src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+url; $('qrCodeModal').classList.add('active'); }
 
 /* ============================================================
-   INSTALAR PWA (botão aparece 30s e some)
+   INSTALAR PWA (ÚNICA declaração de btnInstalarFixo)
    ============================================================ */
 const btnInstalarFixo=$('btnInstalarFixo'), instrucoesInstalar=$('instrucoesInstalar');
 let deferredInstallPrompt=null, timeoutBotaoInstalar=null;
@@ -1591,7 +1501,6 @@ function mostrarBotaoInstalar(){
   if(localStorage.getItem('vdb_instalado')==='1'){ btnInstalarFixo.style.display='none'; return; }
   btnInstalarFixo.style.display='flex';
   if(timeoutBotaoInstalar) clearTimeout(timeoutBotaoInstalar);
-  // 🔧 30 SEGUNDOS (CONFIG.TEMPO_BOTAO_INSTALAR = 30000)
   timeoutBotaoInstalar=setTimeout(()=>{ btnInstalarFixo.classList.add('sumindo'); setTimeout(()=>{ btnInstalarFixo.style.display='none'; },400); },CONFIG.TEMPO_BOTAO_INSTALAR);
 }
 function abrirInstrucoesManuais(){
@@ -1617,9 +1526,8 @@ window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredI
 window.addEventListener('appinstalled',()=>{ if(btnInstalarFixo) btnInstalarFixo.style.display='none'; try{ localStorage.setItem('vdb_instalado','1'); }catch(_){} notif('🎉 App instalado!',3000); });
 
 /* ============================================================
-   TAP / SWIPE / FULLSCREEN / KEEP-ALIVE
+   TAP / SWIPE / FULLSCREEN
    ============================================================ */
-let _tapSwipeAtivo=false;
 function initTapControls(){
   let tapCount=0, tapTimer=null;
   let startX=0, startY=0, startTime=0, moved=false;
@@ -1670,7 +1578,7 @@ const SwipeManager = {
   onStart(e){ if(!appState.playerAtivado) return; if(e.touches.length!==1) return; const t=e.target; if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(t.tagName)){ this.ignorar=true; return; } if(t.closest('.modal,.fab-menu,.progress-bar,.vol-control,#adminPanel,#vdbDialogOverlay,#qrCodeModal,#downloadModal,.genre-card,.result-item,.fav-item,.fila-painel,.bf-cta,.btn-fav-vdb,.titulo-wrap')){ this.ignorar=true; return; } this.ignorar=false; this.startX=e.touches[0].clientX; this.startY=e.touches[0].clientY; this.startTime=Date.now(); this.tracking=true; },
   onEnd(e){ if(!this.tracking||this.ignorar){ this.reset(); return; } const t=e.changedTouches[0]; const dx=t.clientX-this.startX; const dy=t.clientY-this.startY; const dt=Date.now()-this.startTime; this.reset(); if(dt>this.limiarTempo) return; if(Math.abs(dx)<this.limiarX) return; if(Math.abs(dx)<Math.abs(dy)*1.2) return; if(dx<0) this.onSwipeLeft(); else this.onSwipeRight(); },
   onSwipeLeft(){ vibrar(15); if(appState.telaAtual==='banner'){ trocarTela('principal'); } else { next(); } },
-  onSwipeRight(){ vibrar(15); if(appState.telaAtual==='banner'){ return; } if(appState.laraAtiva){ pararLara(); restaurarFitaFundo(); tocar(); return; } if(audio.currentTime>3){ audio.currentTime=0; } else { prev(); } },
+  onSwipeRight(){ vibrar(15); if(appState.telaAtual==='banner'){ return; } if(appState.laraAtiva){ pararLara(); tocar(); return; } if(audio.currentTime>3){ audio.currentTime=0; } else { prev(); } },
   reset(){ this.tracking=false; this.ignorar=false; }
 };
 
@@ -1689,7 +1597,6 @@ function forcarFullscreen(){
 }
 function iniciarFullscreenRetry(){
   if(fsRetryTimer) clearInterval(fsRetryTimer);
-  // 🔧 TELA CHEIA REFORÇADA a cada 2s (volta se o usuário sair)
   fsRetryTimer=setInterval(()=>{ if(!appState.playerAtivado) return; if(jaFullscreen()) return; if(document.visibilityState!=='visible') return; forcarFullscreen(); },2000);
 }
 document.addEventListener('fullscreenchange',()=>{ fsEmAndamento=false; });
@@ -1726,17 +1633,13 @@ function manterAtivo(){
   }, CONFIG.BG_KEEPALIVE_MS);
 }
 
-/* ============================================================
-   ATIVAR PLAYER
-   ============================================================ */
 async function ativarPlayer(){
   if(appState.playerAtivado||appState.introAtiva) return;
   appState.playerAtivado=true;
   try{
     const bg=$('backgroundAudio');
     bg.src=getSilentUrl();
-    bg.loop=true;
-    bg.volume=0.01;
+    bg.loop=true; bg.volume=0.01;
     bg.setAttribute('playsinline','');
     bg.preload='auto';
     await bg.play();
@@ -1744,10 +1647,7 @@ async function ativarPlayer(){
     manterAtivo();
   }catch(e){
     appState.isBackgroundActive=true;
-    setTimeout(async ()=>{
-      try{ const bg=$('backgroundAudio'); if(bg.paused && bg.src) await bg.play(); }catch(_){}
-      manterAtivo();
-    }, 1000);
+    setTimeout(async ()=>{ try{ const bg=$('backgroundAudio'); if(bg.paused && bg.src) await bg.play(); }catch(_){} manterAtivo(); }, 1000);
   }
   forcarFullscreen();
   iniciarFullscreenRetry();
@@ -1798,8 +1698,7 @@ const VoiceControl = {
   init() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     this.suportado = !!SR;
-    const btn = $('fabVoice');
-    if (!btn) return;
+    const btn = $('fabVoice'); if (!btn) return;
     if (!this.suportado) { btn.innerHTML = '<i class="fas fa-microphone-slash" style="color:#666"></i>Voz não suportada'; btn.style.opacity = '.5'; btn.onclick = () => { fecharFab(); notif('🎤 Não suportado', 2500, true); }; return; }
     btn.onclick = () => { fecharFab(); this.toggle(); };
   },
@@ -1936,7 +1835,6 @@ async function iniciar(){
     if(r.liberado){ $('blockOverlay').classList.remove('active'); }
     else{ $('idUsuarioBloqueio').textContent=appState.fingerprint; $('blockOverlay').classList.add('active'); }
 
-    // INTRO 5s → LARA (toda vez que a intro rodar) → banner → música
     const introPromessa=rodarIntro();
     const [_,m]=await Promise.all([carregarMidiasPadrao(), buscarGenero('BÔNUS')]);
     if(m&&m.length){ appState.musicas=m; appState.modoAtual='BÔNUS'; appState.musicasComProblema.clear(); FilaInteligente.resetar(m,'BÔNUS'); appState.musicaAtual=null; const mm=FilaInteligente.proxima(); if(mm){ appState.musicaAtual=mm; atualizarLetreiro(mm); atualizarInfoMusica(mm); atualizarCoracao(); } }
@@ -2024,45 +1922,8 @@ async function iniciar(){
     setTimeout(mostrarBotaoInstalar,2500);
     setTimeout(agendarCiclo,5000);
 
-    // 🔧 LARA logo após a intro (toda vez que a intro rodar)
-    if(!appState.introAtiva){
-      setTimeout(async ()=>{
-        await ativarPlayer();
-        setTimeout(async ()=>{
-          try{
-            await tocarLara();
-            await trocarTela('banner');
-            setTimeout(async ()=>{
-              await trocarTela('principal');
-              pararLara();
-              restaurarFitaFundo();
-              tocar();
-            }, CONFIG.BANNER_DURACAO_MS);
-          }catch(_){}
-        }, 400);
-      }, 300);
-    } else {
-      const check=setInterval(()=>{
-        if(!appState.introAtiva){
-          clearInterval(check);
-          setTimeout(async ()=>{
-            await ativarPlayer();
-            setTimeout(async ()=>{
-              try{
-                await tocarLara();
-                await trocarTela('banner');
-                setTimeout(async ()=>{
-                  await trocarTela('principal');
-                  pararLara();
-                  restaurarFitaFundo();
-                  tocar();
-                }, CONFIG.BANNER_DURACAO_MS);
-              }catch(_){}
-            }, 400);
-          }, 500);
-        }
-      },200);
-    }
+    if(!appState.introAtiva){ setTimeout(ativarPlayer,800); }
+    else{ const check=setInterval(()=>{ if(!appState.introAtiva){ clearInterval(check); setTimeout(ativarPlayer,500); } },200); }
 
     window.addEventListener('beforeunload',()=>{ if(keepAliveInterval) clearInterval(keepAliveInterval); if(fsRetryTimer) clearInterval(fsRetryTimer); if(silentUrl){ try{ URL.revokeObjectURL(silentUrl); }catch(_){} silentUrl=null; } if(VoiceControl.ativo) VoiceControl.parar(); });
   }catch(e){
