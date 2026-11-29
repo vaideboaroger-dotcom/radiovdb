@@ -2026,6 +2026,7 @@ async function iniciar(){
   }
 }
 
+setTimeout(()=>{const c=document.getElementById('mediaContainer');if(!c)return;c.querySelectorAll('video').forEach(v=>{try{v.pause();v.remove()}catch(e){}});const u=MIDIA_CONFIG.FUNDO_VIDEOS;const vs=u.map((s,i)=>{const v=document.createElement('video');v.src=s;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:'+(i===0?'1':'0')+';transition:opacity 1.2s;z-index:'+(2+i)+';pointer-events:none;background:#000';if(i===0)v.classList.add('active');c.appendChild(v);v.play().catch(()=>{});return v;});if(vs.length>1){let x=0;if(window._ft)clearInterval(window._ft);window._ft=setInterval(()=>{vs[x].style.opacity='0';vs[x].classList.remove('active');x=(x+1)%vs.length;vs[x].style.opacity='1';vs[x].classList.add('active');try{vs[x].currentTime=0}catch(e){}vs[x].play().catch(()=>{})},60000)}},3000);
 iniciar();
 })();
 </script>
