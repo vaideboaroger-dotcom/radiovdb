@@ -1121,18 +1121,35 @@ async function carregarMidiasPadrao(){ await carregarListaMidias($('mediaContain
 let cicloTimer=null, bannerTimerFill=null;
 
 function agendarCiclo(){
+ function agendarCiclo(){
   clearTimeout(cicloTimer);
   const t = appState.telaAtual==='principal' ? CONFIG.CICLO_PLAYER_MS : CONFIG.BANNER_DURACAO_MS;
   cicloTimer=setTimeout(async()=>{
     if(!appState.playerAtivado){ agendarCiclo(); return; }
     if(document.querySelector('.modal.open, #adminPanel.open, #qrCodeModal.active, #downloadModal.active, #vdbDialogOverlay.active')){ agendarCiclo(); return; }
-    if(appState.telaAtual==='principal'){ await trocarTela('banner'); }
-    else { await trocarTela('principal'); }
-    if(!jaFullscreen()) forcarFullscreen();
-    agendarCiclo();
+    if(appState.telaAtual==='principal'){
+      if(!appState._bannerJaMostrou){
+        appState._bannerJaMostrou = true;
+        await trocarTela('banner');
+        if(!jaFullscreen()) forcarFullscreen();
+        agendarCiclo();
+      } else {
+        clearTimeout(cicloTimer);
+        cicloTimer = setTimeout(async ()=>{
+          if(!appState.playerAtivado){ agendarCiclo(); return; }
+          if(document.querySelector('.modal.open, #adminPanel.open, #qrCodeModal.active, #downloadModal.active, #vdbDialogOverlay.active')){ agendarCiclo(); return; }
+          await trocarTela('banner');
+          if(!jaFullscreen()) forcarFullscreen();
+          agendarCiclo();
+        }, CONFIG.BANNER_INTERVALO_MS || 300000);
+      }
+    } else {
+      await trocarTela('principal');
+      if(!jaFullscreen()) forcarFullscreen();
+      agendarCiclo();
+    }
   }, t);
 }
-
 async function trocarTela(destino){
   const bf=$('bannerFullscreen'), tp=$('telaPrincipal'), bi=$('barraInferior');
   clearInterval(bannerTimerFill); bannerTimerFill=null;
