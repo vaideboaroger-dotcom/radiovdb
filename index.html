@@ -8,11 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="favicon192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   PARTE 1 — VARIÁVEIS E RESET
+   ============================================================ */
 :root{
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px);
@@ -34,6 +38,10 @@ button{touch-action:manipulation}
 html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;position:fixed;top:0;left:0}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--cor-1);border-radius:4px}
+
+/* ============================================================
+   PARTE 2 — TOPO / LETREIRO / GÊNERO
+   ============================================================ */
 .titulo-topo{font-family:var(--font-display);font-size:1.25rem;font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#fff 0%,#a5d8ff 60%,#00d4ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(0,212,255,.35));cursor:pointer;white-space:nowrap}
 .letreiro{font-family:var(--font-body);font-size:1.08rem;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:.3px;text-shadow:0 1px 8px rgba(0,0,0,.85);flex:1;overflow:hidden;will-change:transform}
 .letreiro b{color:#fff;font-weight:800;letter-spacing:1px;font-size:.9rem;text-transform:uppercase;opacity:.75;margin-right:4px}
@@ -43,6 +51,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 @keyframes blinkDot{0%,100%{opacity:.35}50%{opacity:1}}
 .timer-texto{font-family:var(--font-display);font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:1px;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:6px}
 .timer-texto i{font-size:.72rem;opacity:.85}
+
+/* ============================================================
+   PARTE 3 — CARDS DE GÊNERO
+   ============================================================ */
 .genre-card{position:relative;min-height:88px;border-radius:16px;cursor:pointer;padding:16px 16px 16px 18px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;width:100%;overflow:hidden;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
 .genre-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1,var(--cor-3));opacity:.9;border-radius:0 3px 3px 0;box-shadow:0 0 12px var(--c1,var(--cor-3))}
 .genre-card::after{content:'';position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:var(--c1,var(--cor-3));opacity:.15;filter:blur(14px);pointer-events:none}
@@ -58,6 +70,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .genre-card .offline-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#22d3ee);transition:width .3s}
 .genre-card .offline-percent{position:absolute;top:38px;right:8px;font-family:var(--font-display);font-size:.55rem;font-weight:800;color:#22d3ee;z-index:5;display:none;background:rgba(0,0,0,.6);padding:1px 5px;border-radius:999px;letter-spacing:.4px}
 .genre-card .offline-percent.ativo{display:block}
+
+/* ============================================================
+   PARTE 4 — TELAS (INTRO / LOADING / PLAYER)
+   ============================================================ */
 #introScreen{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .8s}
 #introScreen.hide{opacity:0;pointer-events:none}
 #introScreen video{width:100%;height:100%;object-fit:cover}
@@ -77,6 +93,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .media-fallback-visual{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:rgba(255,255,255,.1);letter-spacing:8px}
 .progress-ring{position:fixed;inset:0;width:100%;height:100%;z-index:37;pointer-events:none}
 #progressRingFill{transition:stroke-dasharray .25s linear;filter:drop-shadow(0 0 4px rgba(0,212,255,.7))}
+
+/* ============================================================
+   PARTE 5 — INFO TOPO / FAV / VOZ / BOTÕES
+   ============================================================ */
 .info-topo{position:fixed;top:0;left:0;right:0;z-index:35;padding-top:max(10px,var(--safe-top));padding-bottom:8px;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 60%,transparent 100%);display:flex;flex-direction:column;gap:4px}
 .topo-linha{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:34px;width:100%;gap:8px}
 .titulo-wrap{display:flex;align-items:center;gap:10px}
@@ -89,7 +109,9 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 #voiceIndicator{display:none;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.5);color:#f87171;font-size:.8rem}
 #voiceIndicator.ativo{display:flex;animation:piscaMic 1.2s ease-in-out infinite}
 @keyframes piscaMic{0%,100%{opacity:.5;box-shadow:0 0 4px rgba(239,68,68,.4)}50%{opacity:1;box-shadow:0 0 14px rgba(239,68,68,.9)}}
-.letreiro-wrap{width:100%;height:42px;padding:0 16px;overflow:hidden;display:flex;align-items:center;cursor:pointer;position:relative}
+.letreiro-wrap{width:100%;height:42px;padding:0 16px;overflow:hidden;display:flex;align-items:center;cursor:pointer;position:relative}/* ============================================================
+   PARTE 6 — BARRA INFERIOR / FAB
+   ============================================================ */
 .barra-inferior{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-bottom));z-index:25;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;width:calc(100vw - 16px);max-width:580px;transition:opacity .35s,transform .35s}
 .barra-inferior.escondida{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(120px)}
 .barra-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:transparent;border:none;box-shadow:none;border-radius:0;color:rgba(255,255,255,.85);font-size:.55rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;position:relative;flex:1;min-width:0;font-family:var(--font-body)}
@@ -103,6 +125,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .fab-main:active{transform:scale(.9)}
 .fab-main i{font-size:1.3rem;transition:transform .3s ease;display:block}
 .fab-main.open i{transform:rotate(45deg)}
+
+/* ============================================================
+   PARTE 7 — CONTROLE DE VOLUME
+   ============================================================ */
 .vol-control{position:fixed;bottom:calc(78px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(10px);z-index:26;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;background:rgba(10,15,28,.72);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-pill);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-soft);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;width:min(260px,calc(100vw - 40px))}
 .vol-control.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .vol-control i{color:rgba(255,255,255,.7);font-size:.8rem;flex-shrink:0;width:14px;text-align:center}
@@ -110,6 +136,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .vol-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--cor-neon);box-shadow:0 0 8px rgba(0,212,255,.6);cursor:pointer}
 .vol-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--cor-neon);box-shadow:0 0 8px rgba(0,212,255,.6);cursor:pointer}
 .vol-pct{font-family:var(--font-display);font-size:.6rem;font-weight:800;color:rgba(255,255,255,.75);letter-spacing:.5px;min-width:30px;text-align:right}
+
+/* ============================================================
+   PARTE 8 — FAB MENU (BOTÕES FLUTUANTES)
+   ============================================================ */
 .fab-container{position:fixed;bottom:calc(78px + var(--safe-bottom));right:12px;left:12px;z-index:50;display:flex;flex-direction:column;pointer-events:none}
 .fab-container > *{pointer-events:auto}
 .fab-menu{background:var(--bg-glass);border-radius:var(--radius-lg);padding:8px;display:none;flex-direction:column;gap:2px;border:1px solid var(--border-glass);max-width:calc(100vw - 24px);max-height:70vh;overflow-y:auto;box-shadow:var(--shadow-strong);align-self:flex-end;min-width:280px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -122,6 +152,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .fab-sub-btn.voice-on{color:#10b981}
 .fab-sub-btn.voice-on i{color:#10b981}
 .fab-versao{text-align:center;padding:10px 14px 4px;margin-top:4px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--font-display);font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:3px;font-weight:900}
+
+/* ============================================================
+   PARTE 9 — BANNER FULLSCREEN (VENDA)
+   ============================================================ */
 #bannerFullscreen{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#0a0a1a 0%,#1a0f2e 50%,#0a0a1a 100%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(30px + var(--safe-top)) 24px calc(30px + var(--safe-bottom));text-align:center;overflow-y:auto}
 #bannerFullscreen.show{display:flex}
 .bf-logo{width:90px;height:90px;border-radius:50%;object-fit:contain;background:#000;padding:10px;border:3px solid #fbbf24;box-shadow:0 0 30px rgba(251,191,36,.5);margin-bottom:18px}
@@ -140,6 +174,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .bf-timer{margin-top:16px;color:#fbbf24;font-size:.72rem;font-weight:800;letter-spacing:2px;display:flex;align-items:center;gap:6px}
 .bf-timer-bar{width:120px;height:4px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
 .bf-timer-fill{height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);width:0%;transition:width .1s linear}
+
+/* ============================================================
+   PARTE 10 — MODAIS
+   ============================================================ */
 .modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .modal.open{display:flex}
 .modal-box{background:linear-gradient(145deg,rgba(20,25,40,.99),rgba(10,15,30,.99));border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:20px 20px calc(20px + var(--safe-bottom));width:100%;max-width:640px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;gap:12px;border:1px solid var(--border-glass);transform:translateY(100%);transition:transform .35s}
@@ -168,6 +206,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .fav-item .title{color:#fff;font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .fav-item .artist{color:rgba(255,255,255,.55);font-size:.72rem;display:block}
 .fav-item .remove{background:transparent;border:none;color:#f472b6;font-size:1.1rem;cursor:pointer}
+
+/* ============================================================
+   PARTE 11 — FILA
+   ============================================================ */
 .fila-painel{position:fixed;inset:0;z-index:45;background:linear-gradient(180deg,rgba(5,8,20,.97),rgba(10,15,30,.99));display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s;padding-top:calc(12px + var(--safe-top));padding-bottom:calc(12px + var(--safe-bottom))}
 .fila-painel.show{transform:translateY(0)}
 .fila-topo{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 12px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0;gap:10px}
@@ -186,13 +228,21 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .fila-item.tocando .titulo-fila{color:var(--cor-neon)}
 .fila-item .artista-fila{display:block;color:rgba(255,255,255,.55);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fila-item .play-ind{color:var(--cor-neon);font-size:.75rem;flex-shrink:0}
-.fila-vazio{text-align:center;padding:60px 20px;color:rgba(255,255,255,.4);font-size:.85rem;font-weight:600}
+.fila-vazio{text-align:center;padding:60px 20px;color:rgba(255,255,255,.4);font-size:.85rem;font-weight:600}/* ============================================================
+   PARTE 12 — NOTIFICAÇÕES / FEEDBACK
+   ============================================================ */
 .notif{position:fixed;top:calc(100px + var(--safe-top));left:50%;transform:translateX(-50%);background:rgba(15,20,30,.95);color:#fff;padding:10px 18px;border-radius:14px;font-size:.78rem;font-weight:700;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;border:1px solid var(--border-glass);max-width:calc(100vw - 40px);text-align:center;box-shadow:var(--shadow-soft)}
 .notif.show{opacity:1}
 .notif.prio{background:rgba(239,68,68,.97)}
 #tapFeedback{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);background:rgba(0,0,0,.85);color:#fff;padding:18px 28px;border-radius:16px;font-size:1.6rem;font-weight:900;z-index:9998;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15)}
 #tapFeedback.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #tapFeedback i{font-size:2rem}
+#bgDownloadBanner{position:fixed;bottom:calc(96px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:rgba(59,130,246,.95);color:#fff;padding:8px 16px;border-radius:8px;font-size:.72rem;font-weight:800;z-index:24;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;gap:8px}
+#bgDownloadBanner.show{opacity:1}
+
+/* ============================================================
+   PARTE 13 — BLOQUEIO / ID
+   ============================================================ */
 #blockOverlay{position:fixed;inset:0;background:rgba(0,0,0,.98);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
 #blockOverlay.active{display:flex}
 .block-content{max-width:440px;width:100%;padding:20px 0}
@@ -212,6 +262,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .block-content input{width:100%;padding:16px 18px;border-radius:8px;border:2px solid var(--border-glass);background:rgba(255,255,255,.06);color:#fff;font-size:1rem;text-align:center;margin-bottom:12px;outline:none;letter-spacing:2px;font-weight:700;font-family:var(--font-body)}
 .btn-liberar{width:100%;padding:16px;background:linear-gradient(135deg,var(--cor-1),var(--cor-3));border:none;border-radius:8px;color:#fff;font-weight:900;font-size:1rem;cursor:pointer;letter-spacing:2px;margin-bottom:8px;font-family:var(--font-body)}
 .erro{color:#ec4899;font-size:.85rem;min-height:30px;padding:6px 0;font-weight:700}
+
+/* ============================================================
+   PARTE 14 — ADMIN
+   ============================================================ */
 #adminPanel{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(10,10,10,.99);border-radius:12px;padding:20px;z-index:99999;width:94%;max-width:480px;border:2px solid #fbbf24;max-height:92vh;overflow-y:auto}
 #adminPanel.open{display:block}
 #adminPanel h2{text-align:center;font-size:1.15rem;color:#fbbf24;margin-bottom:12px;font-weight:900;letter-spacing:2px}
@@ -230,6 +284,10 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .validade-seletor{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
 .validade-btn{flex:1;min-width:60px;padding:10px 8px;border-radius:6px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit}
 .validade-btn.active{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-color:transparent;color:#000}
+
+/* ============================================================
+   PARTE 15 — DIÁLOGO / DOWNLOAD / QR / INSTALAR
+   ============================================================ */
 .vdb-dialog-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100004;display:none;align-items:center;justify-content:center;padding:20px}
 .vdb-dialog-overlay.active{display:flex}
 .vdb-dialog{background:rgba(15,20,35,.98);border-radius:14px;padding:24px 20px;max-width:400px;width:100%;border:1px solid var(--border-glass)}
@@ -268,13 +326,119 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 .passo .num{background:linear-gradient(135deg,var(--cor-1),var(--cor-3));color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
 .passo div{color:#fff;font-weight:600;font-size:.85rem}
 .btn-fechar-inst{background:linear-gradient(135deg,var(--cor-1),var(--cor-3));border:none;padding:14px;border-radius:8px;color:#fff;font-weight:800;font-size:.88rem;cursor:pointer;width:100%;margin-top:12px}
-#bgDownloadBanner{position:fixed;bottom:calc(96px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:rgba(59,130,246,.95);color:#fff;padding:8px 16px;border-radius:8px;font-size:.72rem;font-weight:800;z-index:24;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;gap:8px}
-#bgDownloadBanner.show{opacity:1}
-@media (prefers-reduced-motion: reduce){.letreiro{animation:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.genero-tocando .dot{animation:none!important}.btn-fav-vdb,.btn-fav-vdb.ativo{animation:none!important;opacity:.9}#voiceIndicator.ativo{animation:none!important;opacity:1}*{transition-duration:.01ms!important}}
-@media(max-width:480px){.titulo-topo{font-size:1.05rem;letter-spacing:4px}.btn-fav-vdb{font-size:1.15rem}.letreiro{font-size:1rem}.letreiro-wrap{height:38px}.timer-texto{font-size:.72rem;padding:3px 8px}.genero-tocando{font-size:.62rem;letter-spacing:2.5px}.genre-card .genre-name{font-size:.95rem}.genres-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.barra-btn{padding:5px 3px;font-size:.5rem}.barra-btn i{font-size:1.1rem}.fab-main{padding:5px 4px}.fab-main i{font-size:1.2rem}.id-value{font-size:1.05rem}.loading-text{font-size:1.5rem;letter-spacing:6px}.loading-logo{width:100px;height:100px}.block-logo{width:110px;height:110px}#btnInstalarFixo{bottom:calc(160px + var(--safe-bottom));right:12px;padding:7px 11px;font-size:.62rem}#voiceIndicator{width:24px;height:24px;font-size:.72rem}.vol-control{bottom:calc(70px + var(--safe-bottom))}}
-@media (orientation: landscape) and (max-height: 500px){.info-topo{padding-top:4px}.topo-linha{height:28px}.titulo-topo{font-size:.95rem;letter-spacing:3px}.btn-fav-vdb{font-size:1rem}.letreiro-wrap{height:30px}.letreiro{font-size:.85rem}.genero-tocando{font-size:.58rem;padding-top:0}.barra-inferior{bottom:4px;padding:4px 6px;width:calc(100vw - 8px)}.barra-btn{padding:3px 2px;font-size:.45rem}.barra-btn i{font-size:.95rem}.fab-main{padding:3px 2px}.fab-main i{font-size:1rem}#bgDownloadBanner{bottom:calc(56px + var(--safe-bottom))}.fab-container{bottom:calc(56px + var(--safe-bottom))}#btnInstalarFixo{bottom:calc(70px + var(--safe-bottom));right:8px;padding:5px 9px;font-size:.55rem}.vol-control{bottom:calc(52px + var(--safe-bottom))}}
+
+/* ============================================================
+   PARTE 16 — 🟢 MODO TV 1920x1080 (NOVO)
+   ============================================================ */
+body.modo-tv{
+  --tv-escala:1.6;
+  font-size:calc(1rem * var(--tv-escala));
+}
+body.modo-tv .info-topo{padding-top:max(24px,var(--safe-top))}
+body.modo-tv .titulo-topo{font-size:2.2rem;letter-spacing:8px}
+body.modo-tv .letreiro{font-size:1.8rem}
+body.modo-tv .letreiro-wrap{height:70px}
+body.modo-tv .timer-texto{font-size:1.2rem;padding:8px 18px}
+body.modo-tv .genero-tocando{font-size:1rem;letter-spacing:6px}
+body.modo-tv .barra-inferior{
+  bottom:calc(40px + var(--safe-bottom));
+  max-width:1400px;
+  gap:24px;
+  padding:14px 24px;
+  background:rgba(0,0,0,.55);
+  border-radius:24px;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+body.modo-tv .barra-btn{font-size:.85rem}
+body.modo-tv .barra-btn i{font-size:1.8rem}
+body.modo-tv .fab-main i{font-size:2rem}
+body.modo-tv .fab-menu{min-width:420px;font-size:1.1rem}
+body.modo-tv .fab-sub-btn{padding:16px 20px;font-size:1.1rem}
+body.modo-tv .modal-box{max-width:1100px;max-height:80vh}
+body.modo-tv .genres-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+body.modo-tv .genre-card{min-height:140px;padding:24px}
+body.modo-tv .genre-card .genre-name{font-size:1.5rem}
+body.modo-tv .fila-item{padding:18px 22px}
+body.modo-tv .fila-item .titulo-fila{font-size:1.2rem}
+body.modo-tv .fila-item .artista-fila{font-size:1rem}
+body.modo-tv #btnInstalarFixo{display:none!important}
+body.modo-tv #tapFeedback{font-size:3rem;padding:32px 52px}
+#tvBadge{
+  position:fixed;
+  top:calc(16px + var(--safe-top));
+  right:16px;
+  z-index:99999;
+  background:rgba(0,212,255,.15);
+  border:1px solid rgba(0,212,255,.5);
+  color:#00d4ff;
+  font-family:var(--font-display);
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:2px;
+  padding:6px 12px;
+  border-radius:999px;
+  display:none;
+  pointer-events:none;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+body.modo-tv #tvBadge{display:block}
+body{transition:font-size .3s ease}
+
+/* ============================================================
+   PARTE 17 — RESPONSIVO + REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  .letreiro{animation:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .genero-tocando .dot{animation:none!important}
+  .btn-fav-vdb,.btn-fav-vdb.ativo{animation:none!important;opacity:.9}
+  #voiceIndicator.ativo{animation:none!important;opacity:1}
+  *{transition-duration:.01ms!important}
+}
+@media(max-width:480px){
+  .titulo-topo{font-size:1.05rem;letter-spacing:4px}
+  .btn-fav-vdb{font-size:1.15rem}
+  .letreiro{font-size:1rem}
+  .letreiro-wrap{height:38px}
+  .timer-texto{font-size:.72rem;padding:3px 8px}
+  .genero-tocando{font-size:.62rem;letter-spacing:2.5px}
+  .genre-card .genre-name{font-size:.95rem}
+  .genres-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .barra-btn{padding:5px 3px;font-size:.5rem}
+  .barra-btn i{font-size:1.1rem}
+  .fab-main{padding:5px 4px}
+  .fab-main i{font-size:1.2rem}
+  .id-value{font-size:1.05rem}
+  .loading-text{font-size:1.5rem;letter-spacing:6px}
+  .loading-logo{width:100px;height:100px}
+  .block-logo{width:110px;height:110px}
+  #btnInstalarFixo{bottom:calc(160px + var(--safe-bottom));right:12px;padding:7px 11px;font-size:.62rem}
+  #voiceIndicator{width:24px;height:24px;font-size:.72rem}
+  .vol-control{bottom:calc(70px + var(--safe-bottom))}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .info-topo{padding-top:4px}
+  .topo-linha{height:28px}
+  .titulo-topo{font-size:.95rem;letter-spacing:3px}
+  .btn-fav-vdb{font-size:1rem}
+  .letreiro-wrap{height:30px}
+  .letreiro{font-size:.85rem}
+  .genero-tocando{font-size:.58rem;padding-top:0}
+  .barra-inferior{bottom:4px;padding:4px 6px;width:calc(100vw - 8px)}
+  .barra-btn{padding:3px 2px;font-size:.45rem}
+  .barra-btn i{font-size:.95rem}
+  .fab-main{padding:3px 2px}
+  .fab-main i{font-size:1rem}
+  #bgDownloadBanner{bottom:calc(56px + var(--safe-bottom))}
+  .fab-container{bottom:calc(56px + var(--safe-bottom))}
+  #btnInstalarFixo{bottom:calc(70px + var(--safe-bottom));right:8px;padding:5px 9px;font-size:.55rem}
+  .vol-control{bottom:calc(52px + var(--safe-bottom))}
+}
 </style>
 </head><body>
+
+<div id="tvBadge">📺 MODO TV</div>
 
 <div id="introScreen"><video id="introVideo" muted playsinline preload="auto"></video></div>
 
@@ -282,7 +446,7 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
   <img src="favicon192.png" class="loading-logo" onerror="this.style.display='none'">
   <span class="loading-text">VDB</span>
   <span class="loading-sub">🎵 CARREGANDO 🎵</span>
-  <span class="loading-version" id="loadingVersion">v011</span>
+  <span class="loading-version" id="loadingVersion">v012</span>
 </div>
 
 <div id="playerContainer">
@@ -328,19 +492,6 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
       <span class="vol-pct" id="volPct">100%</span>
     </div>
 
-    <div class="painel-baixo" id="bottomControls" style="display:none">
-      <button class="btn-coracao-topo" id="btnCoracaoInfo" aria-label="Favoritar"><i class="far fa-heart"></i></button>
-      <div class="glass-controles">
-        <button class="ctrl-btn" id="prevBtn" aria-label="Anterior"><i class="fas fa-backward-step"></i></button>
-        <button class="ctrl-btn play-big" id="playBtn" aria-label="Play/Pause"><i class="fas fa-play"></i></button>
-        <button class="ctrl-btn" id="nextBtn" aria-label="Próxima"><i class="fas fa-forward-step"></i></button>
-      </div>
-      <div class="glass-progresso">
-        <div class="progress-time"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
-        <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-    </div>
-
     <div class="fila-painel" id="filaPainel">
       <div class="fila-topo">
         <div class="fila-topo-titulo"><i class="fas fa-list-ol"></i><span>FILA</span></div>
@@ -375,11 +526,14 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
     <div class="bf-preco-antigo">De R$ 49,90 por</div>
     <div class="bf-preco">R$ 32,90</div>
     <div class="bf-parcela">💳 Pagamento único</div>
-    <a href="https://wa.me/5512988461978?text=Ol%C3%A1!%20Quero%20comprar%20o%20plano%20vital%C3%ADcio%20do%20VDB%20Music%20por%20R%24%2039%2C90" target="_blank" rel="noopener" class="bf-cta"><i class="fab fa-whatsapp"></i> COMPRAR AGORA</a>
+    <a href="https://wa.me/5512988461978?text=Ol%C3%A1!%20Quero%20comprar%20o%20plano%20vital%C3%ADcio%20do%20VDB%20Music%20por%20R%24%2032%2C90" target="_blank" rel="noopener" class="bf-cta"><i class="fab fa-whatsapp"></i> COMPRAR AGORA</a>
     <div class="bf-timer"><span>⏳ Fechando em</span><div class="bf-timer-bar"><div class="bf-timer-fill" id="bfTimerFill"></div></div></div>
   </div>
 </div>
 
+<!-- ============================================================
+     MENU FAB — COM BOTÃO MODO TV ADICIONADO
+     ============================================================ -->
 <div class="fab-container" id="fabContainer">
   <div class="fab-menu" id="fabMenu">
     <div class="fab-secao">🎵 Reprodução</div>
@@ -392,6 +546,8 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
     <button class="fab-sub-btn" id="fabBaixarAtual"><i class="fas fa-download" style="color:#fbbf24"></i>Baixar Gênero Atual</button>
     <button class="fab-sub-btn" id="fabGerenciarOffline"><i class="fas fa-hdd" style="color:#10b981"></i>Gerenciar Offline</button>
     <div class="fab-secao">📱 App</div>
+    <!-- 🟢 NOVO: BOTÃO MODO TV -->
+    <button class="fab-sub-btn" id="fabModoTV"><i class="fas fa-tv" style="color:#22d3ee"></i>Modo TV (1920x1080)</button>
     <button class="fab-sub-btn" id="fabInstalar"><i class="fas fa-mobile-alt" style="color:#22d3ee"></i>Instalar como App</button>
     <button class="fab-sub-btn" id="fabTemas"><i class="fas fa-palette" style="color:#fbbf24"></i>Cores do App</button>
     <button class="fab-sub-btn" id="fabFullscreen"><i class="fas fa-expand" style="color:#10b981"></i>Tela Cheia</button>
@@ -405,10 +561,13 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
     <button class="fab-sub-btn" id="fabQrCode"><i class="fas fa-qrcode" style="color:#22d3ee"></i>QR Code</button>
     <button class="fab-sub-btn" id="fabShare"><i class="fas fa-share-alt" style="color:#a855f7"></i>Compartilhar</button>
     <button class="fab-sub-btn" id="fabFeedback"><i class="fas fa-star" style="color:#fbbf24"></i>Feedback</button>
-    <div class="fab-versao" id="fabVersao">v011</div>
+    <div class="fab-versao" id="fabVersao">v012</div>
   </div>
 </div>
 
+<!-- ============================================================
+     MODAIS
+     ============================================================ -->
 <div class="modal" id="modalBusca">
   <div class="modal-box">
     <div class="modal-header"><span class="titulo">🔍 BUSCAR</span><button class="fechar" id="fecharBusca"><i class="fas fa-times"></i></button></div>
@@ -549,11 +708,12 @@ html,body{height:100vh;height:100dvh;width:100%;background:#000;overflow:hidden;
 </div>
 
 <div class="notif" id="notification" role="status" aria-live="polite"></div>
-<div id="bgDownloadBanner"><span class="spinner"></span><span id="bgDownloadText">Baixando...</span></div>
+<div id="bgDownloadBanner"><span id="bgDownloadText">Baixando...</span></div>
 <div id="tapFeedback"><i class="fas fa-play"></i><span>Play</span></div>
 
 <audio id="musicPlayer" preload="auto" playsinline></audio>
-<audio id="backgroundAudio" preload="auto" playsinline loop style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;"></audio><script>(function(){
+<audio id="backgroundAudio" preload="auto" playsinline loop style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;"></audio><script>
+(function(){
 'use strict';
 
 /* ============================================================
@@ -567,13 +727,12 @@ const MIDIA_CONFIG = {
   ],
   LINK_SITE: 'https://sites.google.com/view/rogersjc/in%C3%ADcio'
 };
-const VERSAO = 'v011';
+const VERSAO = 'v012';
 
 /* URLs do LARA (bônus) — sincronizados vídeo + áudio */
 const LARA_MP4_URL = 'https://raw.githubusercontent.com/radiolojasjc-hub/play12/refs/heads/main/lare.mp4';
 const LARA_MP3_URL = 'https://raw.githubusercontent.com/radiolojasjc-hub/play12/refs/heads/main/lara.mp3';
 const LARA_TITLE   = 'lare';
-
 
 const CONFIG = {
   WHATSAPP:'5512988461978',
@@ -612,7 +771,7 @@ function copiarTexto(t,msg){ if(!t) return notif('⚠️ Nada pra copiar!'); nav
 /* ---------- NOTIFICAÇÕES (fila) ---------- */
 const notifQ=[]; let notifBusy=false;
 function notif(msg,dur,prio){ dur=dur||2000; if(notifQ.length>=5){ const i=notifQ.findIndex(n=>!n.prio); if(i>=0) notifQ.splice(i,1); else notifQ.shift(); } notifQ.push({msg,dur,prio:!!prio}); processarNotif(); }
-async function processarNotif(){ if(notifBusy||!notifQ.length) return; notifBusy=true; const it=notifQ.shift(); const el=$('notification'); el.textContent=it.msg; el.classList.toggle('prio',it.prio); el.classList.add('show'); await sleep(it.dur); el.classList.remove('show'); notifBusy=false; setTimeout(processarNotif,200); }
+async function processarNotif(){ if(notifBusy||!notifQ.length) return; notifBusy=true; const it=notifQ.shift(); const el=$('notification'); if(!el){ notifBusy=false; return; } el.textContent=it.msg; el.classList.toggle('prio',it.prio); el.classList.add('show'); await sleep(it.dur); el.classList.remove('show'); notifBusy=false; setTimeout(processarNotif,200); }
 
 /* ---------- SENHAS / SEGURANÇA ---------- */
 const HASH_ADMIN='ae6eaa9dbe0baf078f6a56d50641fb6bcf135ee43deca13a6e10910aa7f704b5';
@@ -690,7 +849,7 @@ const GENRES = {
   'FORRÓ RAIZ':{repo:'radiolojasjc-hub/forroraiz',file:'forroraiz.json',c1:'#ea580c'},
   'CHORINHO':{repo:'radiolojasjc-hub/chorinho',file:'chorinho.json',c1:'#e879f9'},
   'TESTE':{repo:'radiolojasjc-hub/testemidias',file:'teste.json',c1:'#94a3b8'},
-   'BOLEROS BR':{repo:'musicmpb-afk/mpba',file:'bolerosbr.json',c1:'#94a3b8'},
+  'BOLEROS BR':{repo:'musicmpb-afk/mpba',file:'bolerosbr.json',c1:'#94a3b8'},
   'ROGER BY COVER':{repo:'musicmpb-afk/mpba',file:'rogerbycover.json',c1:'#94a3b8'},
 };
 const GENRE_ORDEM_BASE = ['BÔNUS','POP/MIX','MPB','FORRÓ','SERTANEJO','ROMÂNTICA','FLASHBACK','PAGODE','MODÃO SERTANEJO','ROCK','SERESTA','MPB 2','MODA RAIZ','DISCO MUSIC','FORRÓ RAIZ','BAILÃO','SAMBA','NOVIDADES','BREGA','REGGAE','HIP HOP','RELIGIOSA','FUNK','MISTURA BRASIL','CHORINHO','TESTE','BOLEROS BR','ROGER BY COVER'];
@@ -720,7 +879,9 @@ async function buscarGenero(g,tentativa){ tentativa=tentativa||0; if(cacheGenero
 const _revalEmAndamento=new Set();
 async function _revalidarGenero(g){ if(_revalEmAndamento.has(g)) return; const url=GENRE_URLS[g]; if(!url) return; _revalEmAndamento.add(g); try{ const r=await fetch(url,{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); const ms=_mapMusicas(j,g); if(ms.length){ cacheGenero.set(g,ms); const pp=_lerCacheGenero(); pp[g]={musicas:ms,data:Date.now()}; _salvarCacheGenero(pp); } }catch(e){} finally{ _revalEmAndamento.delete(g); } }
 function getUrlCanonica(m){ if(!m||!m.src) return null; const s=String(m.src).trim(); if(!s) return null; if(/^https?:\/\//i.test(s)) return s; const nome=s.replace(/^\.\//,'').replace(/^\//,''); if(!nome) return null; const repo=m.repo||GENRE_REPOS[m.genero]||'radiolojasjc-hub/play12'; return `https://raw.githubusercontent.com/${repo}/refs/heads/main/${encodeURIComponent(nome).replace(/%2F/g,'/')}`; }
-function urlCacheKey(url){ if(!url) return null; try{ const u=new URL(url); return u.origin+u.pathname; }catch(e){ return String(url).split('?')[0].split('#')[0]; } }/* ============================================================
+function urlCacheKey(url){ if(!url) return null; try{ const u=new URL(url); return u.origin+u.pathname; }catch(e){ return String(url).split('?')[0].split('#')[0]; } }
+
+/* ============================================================
    DOWNLOAD OFFLINE
    ============================================================ */
 let downloadEmAndamento=false, downloadGeneroAtual='', downloadCancelado=false;
@@ -790,8 +951,9 @@ async function prefetchProximas(){
       }catch(_){}
     }
   }finally{ _prefetchEmAndamento=false; }
-}
-
+}/* ============================================================
+   DOWNLOAD — INICIAR / LIMPAR / GERENCIAR
+   ============================================================ */
 async function iniciarDownloadGenero(genero){
   if(downloadEmAndamento){ notif('⚠️ Já tem download em andamento'); return; }
   downloadEmAndamento=true; downloadGeneroAtual=genero; downloadCancelado=false;
@@ -872,7 +1034,14 @@ async function limparGeneroOffline(genero){
   for(const k of ks){ if(k.url.includes(alvo)) await c.delete(k); }
   const meta=getOfflineMeta(); delete meta[genero]; setOfflineMeta(meta);
 }
-async function abrirGerenciadorOffline(){ const meta=getOfflineMeta(); const gs=Object.keys(meta); if(!gs.length){ notif('📥 Nada baixado'); return; } let txt='📥 OFFLINE\n\n'; gs.forEach(g=>{ const i=meta[g]; txt+='• '+g+': '+i.baixadas+'/'+i.total+(i.completo?' ✅':' ⏳')+'\n'; }); const ok=await vdbDialog({title:'🗑️ LIMPAR OFFLINE',msg:txt+'\n\nApagar tudo?',okText:'Apagar'}); if(ok){ const c=await abrirCache(); if(c){ const ks=await c.keys(); for(const k of ks) await c.delete(k); } setOfflineMeta({}); notif('🗑️ Limpo!'); renderizarGeneros(true); } }
+async function abrirGerenciadorOffline(){
+  const meta=getOfflineMeta(); const gs=Object.keys(meta);
+  if(!gs.length){ notif('📥 Nada baixado'); return; }
+  let txt='📥 OFFLINE\n\n';
+  gs.forEach(g=>{ const i=meta[g]; txt+='• '+g+': '+i.baixadas+'/'+i.total+(i.completo?' ✅':' ⏳')+'\n'; });
+  const ok=await vdbDialog({title:'🗑️ LIMPAR OFFLINE',msg:txt+'\n\nApagar tudo?',okText:'Apagar'});
+  if(ok){ const c=await abrirCache(); if(c){ const ks=await c.keys(); for(const k of ks) await c.delete(k); } setOfflineMeta({}); notif('🗑️ Limpo!'); renderizarGeneros(true); }
+}
 
 /* ============================================================
    PLAYER — LARA SINCRONIZADO + MÚSICA NORMAL
@@ -883,10 +1052,10 @@ function revogarBlobUrlAnterior(){ if(appState._lastBlobUrl){ try{ URL.revokeObj
 
 function ehLara(m){
   if(!m) return false;
-  const t = (m.title||'').toLowerCase().trim();
-  const a = (m.artist||'').toLowerCase().trim();
-  const s = (m.src||'').toLowerCase().trim();
-  return t === LARA_TITLE || a === 'lara.mp3' || a === 'lara.mp4' || s === 'lara.mp3' || s === 'lara.mp4';
+  const t = normalizar(m.title||'');
+  const a = normalizar(m.artist||'');
+  const s = normalizar(m.src||'');
+  return t === normalizar(LARA_TITLE) || t === 'lara' || a === 'lara.mp3' || a === 'lara.mp4' || s === 'lara.mp3' || s === 'lara.mp4';
 }
 
 let laraVideoEl = null;
@@ -1120,9 +1289,7 @@ async function carregarListaMidias(container,urls){
 async function carregarMidiasPadrao(){ await carregarListaMidias($('mediaContainer'),MIDIA_CONFIG.FUNDO_VIDEOS); }
 
 let cicloTimer=null, bannerTimerFill=null;
-
 function agendarCiclo(){
- 
   clearTimeout(cicloTimer);
   const t = appState.telaAtual==='principal' ? CONFIG.CICLO_PLAYER_MS : CONFIG.BANNER_DURACAO_MS;
   cicloTimer=setTimeout(async()=>{
@@ -1157,16 +1324,15 @@ async function trocarTela(destino){
   if(bf) bf.classList.remove('show');
   document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
   if(destino==='banner'){
-    appState.telaAtual='banner'; bi.classList.add('escondida');
+    appState.telaAtual='banner'; if(bi) bi.classList.add('escondida');
     if(bf) bf.classList.add('show');
     iniciarTimerBanner();
   } else {
     appState.telaAtual='principal'; clearInterval(bannerTimerFill); bannerTimerFill=null;
-    tp.classList.remove('oculta'); bi.classList.remove('escondida');
+    if(tp) tp.classList.remove('oculta'); if(bi) bi.classList.remove('escondida');
     if(!$('mediaContainer').querySelector('video.active') && !appState.laraAtiva){ await carregarMidiasPadrao(); }
   }
 }
-
 function iniciarTimerBanner(){
   const fill=$('bfTimerFill'); if(!fill) return;
   fill.style.width='0%';
@@ -1176,7 +1342,9 @@ function iniciarTimerBanner(){
     fill.style.width=pct+'%';
     if(pct>=100) clearInterval(bannerTimerFill);
   },100);
-}/* ============================================================
+}
+
+/* ============================================================
    CONTROLES (play/pause/next/prev com suporte a LARA)
    ============================================================ */
 async function togglePlay(){
@@ -1199,14 +1367,15 @@ function next(){
   vibrar();
   if(typeof fecharFila==='function') fecharFila();
   if(!appState.musicas.length) return;
-  if(appState.carregando){ return; }
+  appState.carregando = false;
   if(appState.laraAtiva){ pararLara(); }
   if(appState.isBackgroundActive) tocar();
 }
 function prev(){
   vibrar();
   if(typeof fecharFila==='function') fecharFila();
-  if(appState.carregando||!appState.musicas.length) return;
+  if(!appState.musicas.length) return;
+  appState.carregando = false;
   if(appState.laraAtiva){ pararLara(); tocar(); return; }
   if(audio.currentTime>3){ audio.currentTime=0; return; }
   if(!appState.isBackgroundActive) return;
@@ -1274,9 +1443,11 @@ function toggleFav(m){ if(!m) return; vibrar(20); const i=appState.favorites.fin
 function toggleFavAtual(){ const m=appState.musicaAtual; if(m) toggleFav(m); }
 
 /* ============================================================
-   VOLUME
+   VOLUME (corrigido: não duplica listeners)
    ============================================================ */
+let _volInit=false;
 function initVolume(){
+  if(_volInit) return; _volInit=true;
   const slider=$('volSlider'), pct=$('volPct'), icon=$('volIcon'), ctrl=$('volControl'), btn=$('barraVolume');
   if(!slider) return;
   function atualizarUI(){
@@ -1284,7 +1455,7 @@ function initVolume(){
     slider.value=Math.round(v*100);
     slider.style.setProperty('--vol-pct',(v*100));
     if(pct) pct.textContent=Math.round(v*100)+'%';
-    if(icon){ icon.className='fas '+(v===0?'fa-volume-xmark':v<0.4?'fa-volume-low':v<0.8?'fa-volume-low':'fa-volume-high'); }
+    if(icon){ icon.className='fas '+(v===0?'fa-volume-xmark':v<0.8?'fa-volume-low':'fa-volume-high'); }
     if(btn) btn.classList.toggle('ativo', ctrl && ctrl.classList.contains('show'));
     audio.volume=appState.volume;
     if(laraAudioEl) laraAudioEl.volume=appState.volume;
@@ -1324,7 +1495,7 @@ function atualizarCardGenero(g){
 }
 function renderizarGeneros(forcar){
   if(_generosRenderizados&&!forcar) return;
-  const grid=$('genresGrid'); grid.innerHTML='';
+  const grid=$('genresGrid'); if(!grid) return; grid.innerHTML='';
   const frag=document.createDocumentFragment();
   GENRE_ORDEM.forEach(g=>{
     const c=GENRE_COLORS[g]||{c1:'#22d3ee'};
@@ -1351,6 +1522,7 @@ async function selecionarGenero(g){
   const mm=FilaInteligente.proxima(); if(mm){ appState.musicaAtual=mm; atualizarLetreiro(mm); atualizarInfoMusica(mm); atualizarCoracao(); }
   if(typeof filaAberta!=='undefined'&&filaAberta) renderizarFila();
   notif('🎵 '+g+' ('+m.length+')');
+  if(!appState.isBackgroundActive){ await ativarPlayer(); }
   if(appState.isBackgroundActive) tocar();
   fecharModal('modalGeneros');
 }
@@ -1444,7 +1616,7 @@ const SearchManager = {
    FAVORITAS / MODAIS
    ============================================================ */
 function renderFavoritas(){
-  const c=$('listaFavoritas'); c.innerHTML='';
+  const c=$('listaFavoritas'); if(!c) return; c.innerHTML='';
   if(!appState.favorites.length){ c.innerHTML='<div style="text-align:center;padding:30px;color:#666">💔 Nenhuma ainda</div>'; atualizarBadgeFav(); return; }
   appState.favorites.forEach(m=>{
     const it=document.createElement('div'); it.className='fav-item';
@@ -1455,6 +1627,7 @@ function renderFavoritas(){
   });
   atualizarBadgeFav();
 }
+
 function abrirModal(id){ document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open')); const e=$(id); if(e) e.classList.add('open'); }
 function fecharModal(id){ const e=$(id); if(e) e.classList.remove('open'); }
 function vdbDialog({title,msg,input,placeholder,okText,cancelText}){
@@ -1594,7 +1767,6 @@ window.addEventListener('appinstalled',()=>{ if(btnInstalarFixo) btnInstalarFixo
 /* ============================================================
    TAP / SWIPE / FULLSCREEN / KEEP-ALIVE
    ============================================================ */
-let _tapSwipeAtivo=false;
 function initTapControls(){
   let tapCount=0, tapTimer=null;
   let startX=0, startY=0, startTime=0, moved=false;
@@ -1892,6 +2064,58 @@ function atualizarProgressoCircular(pct){
 window.addEventListener('resize', () => { if(appState.musicaAtual && audio.duration && isFinite(audio.duration)){ atualizarProgressoCircular((audio.currentTime/audio.duration)*100); } });
 
 /* ============================================================
+   🟢 MODO TV 1920x1080 (NOVO)
+   ============================================================ */
+const TVMode = {
+  ativo: false,
+  STORAGE_KEY: 'vdb_modo_tv',
+  detectarTV(){
+    const ua = navigator.userAgent.toLowerCase();
+    return /smart-tv|smarttv|tizen|webos|netcast|viera|bravia|android tv|googletv|appletv|hbbtv|pov_tv|nettv|roku/.test(ua);
+  },
+  init(){
+    const salvo = localStorage.getItem(this.STORAGE_KEY);
+    if(salvo === '1') this.ativar(false);
+    else if(this.detectarTV()) this.ativar(false);
+    const btn = $('fabModoTV');
+    if(btn) btn.onclick = () => { fecharFab(); this.toggle(); };
+    document.addEventListener('keydown', e => {
+      if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if(e.key === 't' || e.key === 'T'){ e.preventDefault(); this.toggle(); }
+    });
+    document.addEventListener('keydown', e => {
+      if(!this.ativo) return;
+      if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      switch(e.key){
+        case 'ArrowRight': e.preventDefault(); next(); break;
+        case 'ArrowLeft':  e.preventDefault(); prev(); break;
+        case 'Enter':      e.preventDefault(); togglePlay(); break;
+        case 'Escape':     e.preventDefault(); if(filaAberta) fecharFila(); else if(document.querySelector('.modal.open')) fecharModal(document.querySelector('.modal.open').id); break;
+        case 'ArrowUp':    e.preventDefault(); appState.volume = Math.min(1, appState.volume + 0.1); audio.volume = appState.volume; notif('🔊 ' + Math.round(appState.volume*100) + '%', 1000); break;
+        case 'ArrowDown':  e.preventDefault(); appState.volume = Math.max(0, appState.volume - 0.1); audio.volume = appState.volume; notif('🔉 ' + Math.round(appState.volume*100) + '%', 1000); break;
+      }
+    });
+  },
+  toggle(){ if(this.ativo) this.desativar(); else this.ativar(true); },
+  ativar(mostrarNotif = true){
+    if(this.ativo) return;
+    this.ativo = true;
+    document.body.classList.add('modo-tv');
+    localStorage.setItem(this.STORAGE_KEY, '1');
+    if(typeof forcarFullscreen === 'function') forcarFullscreen();
+    if(mostrarNotif) notif('📺 Modo TV ativado (1920x1080)', 2500);
+    if(typeof vibrar === 'function') vibrar([30,50,30]);
+  },
+  desativar(){
+    if(!this.ativo) return;
+    this.ativo = false;
+    document.body.classList.remove('modo-tv');
+    localStorage.setItem(this.STORAGE_KEY, '0');
+    notif('📱 Modo TV desativado', 2000);
+  }
+};
+
+/* ============================================================
    INIT
    ============================================================ */
 async function iniciar(){
@@ -1910,7 +2134,7 @@ async function iniciar(){
     if(r.liberado){ $('blockOverlay').classList.remove('active'); }
     else{ $('idUsuarioBloqueio').textContent=appState.fingerprint; $('blockOverlay').classList.add('active'); }
 
-    // INTRO 5s → LARA (toda vez que a intro rodar)
+    // INTRO 5s
     const introPromessa=rodarIntro();
     const [_,m]=await Promise.all([carregarMidiasPadrao(), buscarGenero('BÔNUS')]);
     if(m&&m.length){ appState.musicas=m; appState.modoAtual='BÔNUS'; appState.musicasComProblema.clear(); FilaInteligente.resetar(m,'BÔNUS'); appState.musicaAtual=null; const mm=FilaInteligente.proxima(); if(mm){ appState.musicaAtual=mm; atualizarLetreiro(mm); atualizarInfoMusica(mm); atualizarCoracao(); } }
@@ -1934,6 +2158,7 @@ async function iniciar(){
     initTapControls();
     initVolume();
     VoiceControl.init();
+    TVMode.init();  // 🟢 NOVO
 
     $('playBtn').onclick=togglePlay;
     $('prevBtn').onclick=prev;
@@ -1971,7 +2196,7 @@ async function iniciar(){
     audio.onplay=()=>{ appState.falhasConsecutivas=0; if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; };
     audio.onpause=()=>{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; };
     audio.onended=()=>{ if(appState.carregando) return; appState.isPlaying=false; if(audio.loop){ audio.loop=false; } next(); };
-    audio.onerror=()=>{ if(appState.carregando) return; if(!audio.currentSrc||audio.currentSrc===location.href) return; const m=appState.musicaAtual; if(m){ const e=audio.error; if(e && e.code===4){ appState.musicasComProblema.add(m.id); notif('⚠️ Não carregou: '+(m.title||'').slice(0,25), 1800); } } setTimeout(()=>{ if(!appState.carregando) next(); }, 200); };
+    audio.onerror=()=>{ if(appState.carregando) return; if(!audio.currentSrc||audio.currentSrc===location.href) return; const m=appState.musicaAtual; if(m){ const e=audio.error; if(e && (e.code===4||e.code===3||e.code===2)){ appState.musicasComProblema.add(m.id); notif('⚠️ Não carregou: '+(m.title||'').slice(0,25), 1800); } } setTimeout(()=>{ if(!appState.carregando) next(); }, 200); };
 
     document.addEventListener('visibilitychange',()=>{
       if(document.visibilityState==='visible'){
@@ -1998,21 +2223,11 @@ async function iniciar(){
     setTimeout(mostrarBotaoInstalar,2500);
     setTimeout(agendarCiclo,5000);
 
+    // ⚠️ CORRIGIDO: LARA toca UMA vez só (sem duplicar no boot)
     if(!appState.introAtiva){
       setTimeout(async ()=>{
         await ativarPlayer();
-        // LARA logo após a intro (toda vez que a intro rodar)
-        setTimeout(async ()=>{
-          try{
-            await tocarLara();
-            await trocarTela('banner');
-            setTimeout(async ()=>{
-              await trocarTela('principal');
-              pararLara();
-              tocar();
-            }, CONFIG.BANNER_DURACAO_MS);
-          }catch(_){}
-        }, 400);
+        setTimeout(()=>{ if(!appState.isPlaying && appState.musicas.length && !appState.carregando) tocar(); }, 600);
       }, 300);
     } else {
       const check=setInterval(()=>{
@@ -2020,18 +2235,7 @@ async function iniciar(){
           clearInterval(check);
           setTimeout(async ()=>{
             await ativarPlayer();
-            // LARA logo após a intro (toda vez que a intro rodar)
-            setTimeout(async ()=>{
-              try{
-                await tocarLara();
-                await trocarTela('banner');
-                setTimeout(async ()=>{
-                  await trocarTela('principal');
-                  pararLara();
-                  tocar();
-                }, CONFIG.BANNER_DURACAO_MS);
-              }catch(_){}
-            }, 400);
+            setTimeout(()=>{ if(!appState.isPlaying && appState.musicas.length && !appState.carregando) tocar(); }, 600);
           }, 500);
         }
       },200);
@@ -2045,7 +2249,7 @@ async function iniciar(){
   }
 }
 
-setTimeout(()=>{const c=document.getElementById('mediaContainer');if(!c)return;c.querySelectorAll('video').forEach(v=>{try{v.pause();v.remove()}catch(e){}});const u=MIDIA_CONFIG.FUNDO_VIDEOS;const vs=u.map((s,i)=>{const v=document.createElement('video');v.src=s;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:'+(i===0?'1':'0')+';transition:opacity 1.2s;z-index:'+(2+i)+';pointer-events:none;background:#000';if(i===0)v.classList.add('active');c.appendChild(v);v.play().catch(()=>{});return v;});if(vs.length>1){let x=0;if(window._ft)clearInterval(window._ft);window._ft=setInterval(()=>{vs[x].style.opacity='0';vs[x].classList.remove('active');x=(x+1)%vs.length;vs[x].style.opacity='1';vs[x].classList.add('active');try{vs[x].currentTime=0}catch(e){}vs[x].play().catch(()=>{})},60000)}},3000);
+/* ⚠️ CORRIGIDO: removido o setTimeout de 3000ms que duplicava vídeos */
 iniciar();
 })();
 </script>
